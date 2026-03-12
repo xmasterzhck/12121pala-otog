@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -233,7 +232,7 @@ color:white;
 
 <div class="user">
 <div class="username">Clouded leopard</div>
-<div class="robux">🪙 <span id="balance">3241096</span></div>
+<div class="robux">🪙 <span id="balance">∞</span></div>
 </div>
 
 </div>
@@ -272,8 +271,6 @@ color:white;
 
 <script>
 
-let balance = 3241096
-
 function showToast(text){
 
 let t=document.getElementById("toast")
@@ -290,24 +287,18 @@ t.classList.remove("show")
 function sendPayout(){
 
 let user=document.getElementById("username").value
-let amount=parseInt(document.getElementById("amount").value)
+let amount=document.getElementById("amount").value
 
 if(!user || !amount){
 alert("Enter username and amount")
 return
 }
 
-if(amount>balance){
-alert("Not enough Robux")
-return
-}
-
-balance -= amount
-document.getElementById("balance").textContent = balance
+/* Infinite Robux: no balance deduction */
 
 showToast("Group funds sent! "+amount+" Robux paid to "+user)
 
-/* CLEAR FIELDS AFTER SUCCESS */
+/* Clear fields */
 document.getElementById("username").value=""
 document.getElementById("amount").value=""
 
@@ -324,4 +315,3 @@ document.getElementById("amount").value=""
 
 </body>
 </html>
-```
